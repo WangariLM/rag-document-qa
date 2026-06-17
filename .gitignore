@@ -1,0 +1,24 @@
+# Environment variables — never push API keys
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Data files — documents uploaded by user
+data/*
+!data/.gitkeep
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# FAISS index files
+*.index
+*.faiss
+
+# OS files
+.DS_Store
+Thumbs.db

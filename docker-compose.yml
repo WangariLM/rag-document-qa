@@ -1,0 +1,23 @@
+# docker-compose.yml
+# Defines how to run the RAG application as a service
+
+version: '3.8'
+
+services:
+  rag-app:
+    build: .
+    container_name: rag-document-qa
+    
+    # Mount .env file so the container has access to API keys
+    env_file:
+      - .env
+    
+    # Mount volumes so data persists outside the container
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    
+    # Keep stdin open and allocate a pseudo-TTY
+    # Required for the interactive input() calls in main.py
+    stdin_open: true
+    tty: true
