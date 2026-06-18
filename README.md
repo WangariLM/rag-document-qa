@@ -21,29 +21,53 @@ You give it a PDF. It:
 
 ## Architecture
 PDF Document
+
 |
+
 v
+
 Text Extraction (pypdf)
+
 |
+
 v
+
 Cleaning + Chunking (400 words, 50 word overlap)
+
 |
+
 v
+
 Embedding (sentence-transformers, all-MiniLM-L6-v2)
+
 |
+
 v
+
 FAISS Vector Index
+
 |
+
 v
+
 [ Query comes in ] --> Embed query --> Search FAISS --> Top 3 chunks
+
 |
+
 v
+
 Prompt construction (chunks + rules + question)
+
 |
+
 v
+
 LLM Generation (HuggingFace Inference API)
+
 |
+
 v
+
 Answer + Sources
 
 ## Project structure
